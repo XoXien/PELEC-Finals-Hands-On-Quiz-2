@@ -10,7 +10,6 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // 🎨 Determine weather theme based on temperature
   const getWeatherClass = (temp) => {
     if (temp <= 20) return 'cold-weather';
     if (temp >= 31) return 'hot-weather';
@@ -21,7 +20,7 @@ function App() {
     e.preventDefault();
     
     if (!city.trim()) {
-      setError('Please enter a city name');
+      setError('Lagay ka city dito...');
       return;
     }
 
@@ -35,9 +34,9 @@ function App() {
       );
 
       if (!response.ok) {
-        if (response.status === 404) throw new Error('City not found');
-        if (response.status === 401) throw new Error('Invalid API key');
-        throw new Error('Failed to fetch weather data');
+        if (response.status === 404) throw new Error('City ba yan ?? Weh ??');
+        if (response.status === 401) throw new Error('Ang akong API key ay mali, PM me for API key mwa :3');
+        throw new Error('Di makuha city weather data, try mo ako ichat');
       }
 
       const data = await response.json();
@@ -60,7 +59,7 @@ function App() {
       <form onSubmit={fetchWeather} className="form">
         <input
           type="text"
-          placeholder="Enter city name..."
+          placeholder="Lagay mo imong City..."
           value={city}
           onChange={(e) => setCity(e.target.value)}
           className="input"
@@ -70,7 +69,7 @@ function App() {
         </button>
       </form>
 
-      {loading && <p className="loading">Loading...</p>}
+      {loading && <p className="loading">Naglo loading pa ngani weyt ka lang</p>}
       {error && <p className="error">⚠️ {error}</p>}
       
       {weatherData && (
